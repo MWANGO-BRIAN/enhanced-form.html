@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enhanced Content and Form Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      max-width: 800px;
+      background: #f9f9f9;
+      color: #333;
+    }
+    header, main, footer {
+      margin-bottom: 2em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1em 0;
+    }
+    table, th, td {
+      border: 1px solid #777;
+    }
+    th, td {
+      padding: 0.5em;
+      text-align: left;
+    }
+    fieldset {
+      border: 1px solid #aaa;
+      padding: 1em;
+      margin-bottom: 1.5em;
+    }
+    legend {
+      font-weight: bold;
+      padding: 0 0.5em;
+    }
+    label {
+      display: block;
+      margin: 0.5em 0 0.2em 0;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.4em;
+      box-sizing: border-box;
+      font-size: 1em;
+    }
+    button {
+      padding: 0.6em 1.2em;
+      font-size: 1em;
+      cursor: pointer;
+      background-color: #005f99;
+      color: white;
+      border: none;
+      border-radius: 3px;
+    }
+    button:hover {
+      background-color: #004070;
+    }
+    .media-section img, .media-section audio, .media-section video {
+      max-width: 100%;
+      margin-top: 0.5em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Advanced HTML5 Content and Form Example</h1>
+    <p>This page demonstrates effective use of lists, tables, media elements, and an accessible HTML5 form with built-in validation.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Organized Content with Lists</h2>
+      <p>Below is an example of an ordered list and an unordered list:</p>
+      <h3>Ordered List (Steps to Submit a Form)</h3>
+      <ol>
+        <li>Fill out all required fields.</li>
+        <li>Check your inputs for accuracy.</li>
+        <li>Click the submit button.</li>
+      </ol>
+      <h3>Unordered List (Form Tips)</h3>
+      <ul>
+        <li>Use clear labels for inputs.</li>
+        <li>Provide placeholder text for guidance.</li>
+        <li>Use fieldsets to group related fields.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Data Presentation with Tables</h2>
+      <p>This table shows sample user roles and their permissions:</p>
+      <table>
+        <caption>User Roles and Permissions</caption>
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Read</th>
+            <th>Write</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Admin</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Yes</td>
+          </tr>
+          <tr>
+            <td>Editor</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Viewer</td>
+            <td>Yes</td>
+            <td>No</td>
+            <td>No</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="media-section">
+      <h2>Embedded Media Content</h2>
+      <h3>Image Example</h3>
+      <figure>
+        <img src="https://via.placeholder.com/600x200.png?text=Sample+Image" alt="Sample placeholder image" />
+        <figcaption>Placeholder Image</figcaption>
+      </figure>
+      
+      <h3>Audio Example</h3>
+      <audio controls>
+        <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg" />
+        <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+
+      <h3>Video Example</h3>
+      <video controls width="600" poster="https://via.placeholder.com/600x338.png?text=Sample+Video+Poster">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+        <source src="https://www.w3schools.com/html/mov_bbb.ogg" type="video/ogg" />
+        Your browser does not support the video tag.
+      </video>
+    </section>
+
+    <section>
+      <h2>User Registration Form</h2>
+      <form action="#" method="post" novalidate>
+        <!-- Personal Information -->
+        <fieldset>
+          <legend>Personal Information</legend>
+          
+          <label for="fullname">Full Name <span aria-hidden="true" style="color: red;">*</span></label>
+          <input 
+            type="text" 
+            id="fullname" 
+            name="fullname" 
+            placeholder="John Doe" 
+            required 
+            minlength="3" 
+            autocomplete="name" 
+          />
+          
+          <label for="email">Email Address <span aria-hidden="true" style="color: red;">*</span></label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            placeholder="example@example.com" 
+            required 
+            autocomplete="email" 
+          />
+          
+          <label for="phone">Phone Number</label>
+          <input 
+            type="tel" 
+            id="phone" 
+            name="phone" 
+            placeholder="+1234567890" 
+            pattern="^\+?[0-9\s\-]{7,15}$" 
+            autocomplete="tel" 
+          />
+        </fieldset>
+
+        <!-- Account Details -->
+        <fieldset>
+          <legend>Account Details</legend>
+          
+          <label for="username">Username <span aria-hidden="true" style="color: red;">*</span></label>
+          <input 
+            type="text" 
+            id="username" 
+            name="username" 
+            placeholder="johndoe123" 
+            required 
+            minlength="5" 
+            pattern="^[a-zA-Z0-9_]{5,20}$" 
+            autocomplete="username" 
+          />
+
+          <label for="password">Password <span aria-hidden="true" style="color: red;">*</span></label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            placeholder="Enter your password" 
+            required 
+            minlength="8" 
+            autocomplete="new-password" 
+          />
+          
+          <label for="confirm_password">Confirm Password <span aria-hidden="true" style="color: red;">*</span></label>
+          <input 
+            type="password" 
+            id="confirm_password" 
+            name="confirm_password" 
+            placeholder="Re-enter your password" 
+            required 
+            minlength="8" 
+            autocomplete="new-password" 
+          />
+        </fieldset>
+
+        <!-- Preferences -->
+        <fieldset>
+          <legend>Preferences</legend>
+
+          <label for="country">Country <span aria-hidden="true" style="color: red;">*</span></label>
+          <select id="country" name="country" required>
+            <option value="" disabled selected>Select your country</option>
+            <option value="kenya">Kenya</option>
+            <option value="usa">United States</option>
+            <option value="uk">United Kingdom</option>
+            <option value="canada">Canada</option>
+            <option value="australia">Australia</option>
+          </select>
+
+          <label>Gender <span aria-hidden="true" style="color: red;">*</span></label>
+          <label><input type="radio" name="gender" value="male" required /> Male</label>
+          <label><input type="radio" name="gender" value="female" /> Female</label>
+          <label><input type="radio" name="gender" value="other" /> Other</label>
+
+          <label for="subscribe">
+            <input type="checkbox" id="subscribe" name="subscribe" />
+            Subscribe to newsletter (optional)
+          </label>
+        </fieldset>
+
+        <!-- Comments -->
+        <fieldset>
+          <legend>Additional Comments</legend>
+          <label for="comments">Comments or Questions</label>
+          <textarea id="comments" name="comments" rows="4" placeholder="Your message here..."></textarea>
+        </fieldset>
+
+        <button type="submit">Submit Registration</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Advanced HTML5 Form Example. All rights reserved.</p>
+  </footer>
+</body>
+</html>
